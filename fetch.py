@@ -35,7 +35,10 @@ for div in DIVS:
         odd=num(row.get('MaxD')) if num(row.get('MaxD')) is not None else (num(row.get('B365D')) if num(row.get('B365D')) is not None else num(row.get('AvgD')))
         if odd is None and (d is None or d < today): continue
         fonte='MaxD' if num(row.get('MaxD')) is not None else ('B365D' if num(row.get('B365D')) is not None else ('AvgD' if num(row.get('AvgD')) is not None else ''))
-        jogos.append({'liga':div,'data':str(row.get('Date',''))[:10],'hora':fmt_time(row.get('Time','')),'casa':row.get('HomeTeam'),'fora':row.get('AwayTeam'),'odd':odd,'fonte':fonte})
+        ftr=(row.get('FTR') or '').strip()
+        hg=row.get('FTHG') or ''; ag=row.get('FTAG') or ''
+        resultado=f"{hg}-{ag}" if hg!='' and ag!='' else ''
+        jogos.append({'liga':div,'data':str(row.get('Date',''))[:10],'hora':fmt_time(row.get('Time','')),'casa':row.get('HomeTeam'),'fora':row.get('AwayTeam'),'odd':odd,'fonte':fonte,'ftr':ftr,'resultado':resultado})
 with open('jogos.json','w',encoding='utf-8') as f:
     json.dump({'jogos':jogos,'updatedAt':datetime.now(timezone.utc).isoformat(),'count':len(jogos)}, f, ensure_ascii=False)
 print(f'{len(jogos)} jogos')
